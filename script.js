@@ -1,7 +1,7 @@
 // Texte beim Scrollen von unten einfliegen lassen (wie auf der alten Website)
 const revealTargets = document.querySelectorAll(
   ".claim .container > *, .usp li, .section-head > *, .enjoy-photo, .enjoy-text > *, " +
-  ".about-logo, .about-text > *, .slider, .menu-cat, .menu-item, .menu-note, .calendar, .loc-note, " +
+  ".about-logo, .about-text > *, .slider, .menu-cat, .menu-item, .menu-note, .menu-logo, " +
   ".catering-inner > *, .contact-card, .contact-sign"
 );
 if ("IntersectionObserver" in window && revealTargets.length) {
@@ -84,46 +84,6 @@ if (track) {
   track.addEventListener("pointerdown", restart);
   track.addEventListener("touchstart", restart, { passive: true });
   restart();
-}
-
-// Google Kalender erst nach Zustimmung laden (Zwei-Klick-Lösung, DSGVO)
-const calendar = document.querySelector(".calendar");
-const CONSENT_KEY = "smokersbest-calendar-consent";
-
-function loadCalendar() {
-  const params = new URLSearchParams({
-    src: calendar.dataset.calendarId,
-    ctz: "Europe/Berlin",
-    hl: "de",
-    mode: "AGENDA",
-    showTitle: "0",
-    showPrint: "0",
-    showTabs: "0",
-    showCalendars: "0",
-    showTz: "0",
-  });
-  const iframe = document.createElement("iframe");
-  iframe.src = "https://calendar.google.com/calendar/embed?" + params;
-  iframe.title = "Terminkalender von Smoker's Best";
-  iframe.loading = "lazy";
-  calendar.replaceChildren(iframe);
-  calendar.classList.add("loaded");
-}
-
-if (calendar) {
-  let remembered = false;
-  try { remembered = localStorage.getItem(CONSENT_KEY) === "1"; } catch (e) {}
-
-  if (remembered) {
-    loadCalendar();
-  } else {
-    calendar.querySelector(".calendar-load").addEventListener("click", () => {
-      if (calendar.querySelector(".calendar-remember-input").checked) {
-        try { localStorage.setItem(CONSENT_KEY, "1"); } catch (e) {}
-      }
-      loadCalendar();
-    });
-  }
 }
 
 // Aktuelles Jahr im Footer
