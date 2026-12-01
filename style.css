@@ -176,6 +176,9 @@ a { color: inherit; }
 
 /* ---------- Speisekarte (dunkel: weiße Schrift auf Schwarz) ---------- */
 .menu-logo { width: 150px; margin: 0 auto 36px; }
+.menu-quote { margin: 28px auto 0; max-width: 640px; }
+.menu-quote-main { margin: 0; font-family: var(--font-display); font-size: clamp(1.6rem, 6vw, 2.4rem); letter-spacing: .06em; line-height: 1.15; color: var(--white); }
+.menu-quote-sub { margin: 10px 0 0; color: var(--soft); font-size: 1.15rem; }
 
 .slider { max-width: 820px; margin: 0 auto; }
 .slider-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
